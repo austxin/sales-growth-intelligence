@@ -1,25 +1,24 @@
 # Sales & Growth Intelligence
 
-A small decision-support project for evaluating whether recovering missed customer enquiries could justify an automation or follow-up investment. All example data is fictional.
+A private, browser-based decision-support prototype for evaluating whether recovering missed customer enquiries could justify an automation or follow-up investment. All starting values are fictional. Open `index.html` in a browser; no installation or AI service is needed.
 
-## Initial model
+## Overview
+Set weekly unique missed enquiries, incremental recovery rate, conversion among recovered enquiries, contribution per sale, recurring solution cost, one-time setup cost, and the desired payback period. Contribution is revenue minus variable costs, not revenue or total company profit. Recovery must be incremental beyond normal follow-up.
 
-Use one consistent period, such as a week. Measure unique missed enquiries (not duplicate calls), the incremental proportion recovered beyond normal follow-up, the conversion rate among recovered leads, and contribution per incremental sale (revenue minus variable costs).
+## Calculations
+- Recovered enquiries = missed enquiries × recovery rate.
+- Expected incremental sales = recovered enquiries × conversion rate.
+- Gross contribution = incremental sales × contribution per sale.
+- Net recurring benefit = gross contribution minus weekly running cost.
+- Break-even recovery = running cost ÷ (missed enquiries × conversion × contribution per sale).
+- Target recovery = (running cost + setup cost ÷ target weeks) ÷ (missed enquiries × conversion × contribution per sale).
+- Setup payback = setup cost ÷ positive net recurring benefit. No payback if the net recurring benefit is zero or negative.
+- Zero denominators are reported as unavailable; recovery above 100% is infeasible.
 
-- Expected incremental sales = missed enquiries × incremental recovery rate × conversion rate.
-- Gross incremental contribution = expected incremental sales × contribution per sale.
-- Net recurring benefit = gross incremental contribution − recurring solution cost.
-- Break-even recovery rate = recurring cost ÷ (missed enquiries × conversion rate × contribution per sale), when the denominator is positive.
-- Payback periods = setup cost ÷ net recurring benefit, when net benefit is positive.
+## Benchmarks
+The dashboard's Benchmarks tab shows break-even and target values for leads, sales, gross contribution, net benefit, recovery, and payback. The decision bands are fixed rules, not universal industry standards: LOSS, BREAK-EVEN, POSITIVE BUT SLOW PAYBACK, MEETS PAYBACK TARGET. Numerical thresholds change with the inputs. The 25% and 90% recovery scenarios are reference assumptions, not bounds on the user's base case or statistical intervals.
 
-## Fictional example
+Default example: 12 missed enquiries per week, 60% incremental recovery, 20% conversion, ₹10,000 contribution, ₹3,000 weekly operating cost, ₹20,000 setup, 12-week target. Expected 1.44 extra sales, ₹14,400 gross contribution, ₹11,400 modeled weekly net benefit, 12.5% break-even recovery, 19.44% target recovery, 1.75-week modeled payback. These are assumptions, not observations.
 
-12 missed enquiries/week, 60% incremental recovery and 20% conversion, ₹10,000 contribution per sale: 1.44 expected incremental sales and ₹14,400 gross contribution per week. At 25% and 90% recovery, gross weekly contribution is ₹6,000 and ₹21,600. All rates are assumptions until measured.
-
-This is scenario analysis, not a sales guarantee. A pilot should measure duplicate-free recovery, qualified leads, actual incremental orders, contribution and recurring costs before recommending purchase. No client data is included.
-
-## Roadmap
-
-1. Interactive scenario calculator with low/base/high assumptions.
-2. Break-even and payback checks, including cases with negative benefit.
-3. Document measurement definitions and validate against pilot outcomes.
+## Limitations
+Validate incremental recovery and orders with pilot evidence and a suitable baseline; avoid double-counting duplicate enquiries or normal follow-up. Simple payback assumes constant weekly benefit and ignores taxes, seasonality, ramp-up and discounting. No claim of causality or financial performance is made. No client data is included.
