@@ -1,6 +1,6 @@
 # Sales & Growth Intelligence
 
-A private, browser-based decision-support prototype for evaluating whether recovering missed customer enquiries could justify an automation or follow-up investment. All starting values are fictional. Open `index.html` in a browser; no installation or AI service is needed.
+A browser-based decision-support prototype for evaluating whether recovering missed customer enquiries could justify an automation or follow-up investment. All starting values are fictional. Open `index.html` in a browser; no installation or AI service is needed.
 
 ## Overview
 Set weekly unique missed enquiries, incremental recovery rate, conversion among recovered enquiries, contribution per sale, recurring solution cost, one-time setup cost, and the desired payback period. Contribution is revenue minus variable costs, not revenue or total company profit. Recovery must be incremental beyond normal follow-up.
@@ -25,3 +25,11 @@ Validate incremental recovery and orders with pilot evidence and a suitable base
 
 ## Live chart
 The recovery economics curve plots net weekly contribution after recurring costs across 0–100% incremental recovery. Markers update with input changes for the current expected recovery, break-even and target-payback recovery. Unreachable rates appear in the legend instead of outside the chart. The chart is sensitivity analysis, not a time-series forecast.
+
+## Run locally
+1. Choose **Code → Download ZIP** on this repository.
+2. Extract the archive into a folder.
+3. Open `index.html` in Chrome, Edge, Safari, or another modern desktop browser.
+4. Change the illustrative inputs and review the chart and Benchmarks tab.
+
+The public source does not make the owner's private hosted preview public. The dashboard uses no backend, external dependencies, or API calls.
