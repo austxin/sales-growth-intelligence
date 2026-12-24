@@ -22,3 +22,6 @@ Default example: 12 missed enquiries per week, 60% incremental recovery, 20% con
 
 ## Limitations
 Validate incremental recovery and orders with pilot evidence and a suitable baseline; avoid double-counting duplicate enquiries or normal follow-up. Simple payback assumes constant weekly benefit and ignores taxes, seasonality, ramp-up and discounting. No claim of causality or financial performance is made. No client data is included.
+
+## Live chart
+The recovery economics curve plots net weekly contribution after recurring costs across 0–100% incremental recovery. Markers update with input changes for the current expected recovery, break-even and target-payback recovery. Unreachable rates appear in the legend instead of outside the chart. The chart is sensitivity analysis, not a time-series forecast.
