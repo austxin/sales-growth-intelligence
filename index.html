@@ -97,6 +97,14 @@ button[aria-selected=true],button.secondary{background:linear-gradient(140deg,#f
 button:focus-visible:after{opacity:1;transform:translateX(70%) skewX(-23deg)}
 button:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){button,button:after{transition:none!important;transform:none!important}button:after{display:none}}
+
+/* Professional offline-safe typography, with clear tabular figures. */
+body{font-family:"Aptos","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:.002em}
+h1{font-family:"Aptos Display","Segoe UI",system-ui,Arial,sans-serif;font-weight:680;font-size:clamp(32px,5.6vw,55px);line-height:1.08;letter-spacing:-.045em}
+h2{font-weight:730;letter-spacing:-.025em}h3{font-weight:700}
+.mark{font-family:"Aptos Display","Segoe UI",Arial,sans-serif;font-weight:750}
+.metric b,.field input,td,.benchmark-card strong{font-variant-numeric:tabular-nums lining-nums}
+.axis-label,.axis-title{font-family:"Aptos","Segoe UI",Arial,sans-serif}
 </style></head><body><div class="ambient-light" aria-hidden="true"><i class="aqua"></i><i class="lilac"></i><i class="mint"></i><i class="reflection"></i></div><main><header><div class="brand"><span class="mark">SG</span><span>Sales Intelligence <small class="muted">/ Decision Studio</small></span></div><nav class="nav" role="tablist" aria-label="Dashboard sections"><button id="overviewTab" role="tab" aria-controls="overview" aria-selected="true">Overview</button><button id="benchmarkTab" role="tab" aria-controls="benchmarks" aria-selected="false">Benchmarks</button></nav></header>
 <div id="overview" class="view" role="tabpanel" aria-labelledby="overviewTab"><div class="hero"><div><div class="eyebrow">Sales recovery / ROI model</div><h1>Find the opportunity.<br>Test the return.</h1><p class="muted">Estimate whether recovering missed enquiries can cover the cost of a sales process or automation. Every example value is an assumption, not a measured outcome.</p></div><span class="pill">Illustrative model · weekly period · INR</span></div>
 <section class="panel glass"><div class="section-head"><div><h2>Scenario inputs</h2><p class="muted">Enter one business's assumptions. Keep all recurring figures on the same weekly basis.</p></div><button class="secondary" id="reset" type="button">Reset example</button></div>
