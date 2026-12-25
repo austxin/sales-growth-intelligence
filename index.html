@@ -46,6 +46,26 @@ main{position:relative;z-index:1}
 @media(hover:hover){.benchmark-card:hover,.band:hover,.legend-item:hover{transform:translateY(-3px);box-shadow:0 10px 20px #34556b17,inset 0 1px 0 #fff}button:hover{transform:translateY(-1px);background-color:#fff}button:active{transform:translateY(1px) scale(.99)}}
 @media(max-width:550px){.ambient-light .reflection{display:none}.ambient-light .aqua,.ambient-light .lilac,.ambient-light .mint{animation-duration:28s}}
 @media(prefers-reduced-motion:reduce){.ambient-light i,.hero,.reveal.play,.chart-movement{animation:none!important;transform:none!important}.input-card,.metric,.field,button,.benchmark-card,.band,.legend-item{transition:none!important}}
+
+/* Crimson and champagne gold — moving light, legible financial data. */
+body{background:#f4e4e6}
+.ambient-light{background:linear-gradient(140deg,#fff8f6,#f2d9df 52%,#fbf0ed)}
+.ambient-light .aqua{background:radial-gradient(ellipse at center,#d73351c0 0%,#e98ca191 30%,transparent 69%)}
+.ambient-light .lilac{background:radial-gradient(ellipse at center,#922341b8 0%,#d16c8985 31%,transparent 69%)}
+.ambient-light .mint{background:radial-gradient(ellipse at center,#df5143a6 0%,#edb79b80 33%,transparent 70%)}
+.ambient-light .reflection{background:linear-gradient(118deg,transparent 38%,#fff9e980 49%,transparent 62%)}
+.glass{background:linear-gradient(145deg,#fffdfbe8,#fff1f1a8 48%,#fffdfac4);border-color:#fff9f3;box-shadow:0 20px 50px #651e3422,0 3px 15px #641d2e18,inset 0 1px 0 #fff}
+.hero{border-radius:23px;padding:27px 27px 24px;margin-top:16px;background:linear-gradient(125deg,#67132de8,#a41e3bde 58%,#772040eb);border:1px solid #f5c2a6b3;box-shadow:0 15px 36px #70192b35,inset 0 1px 0 #fff5;backdrop-filter:blur(15px)}
+.hero h1{color:#ffe5a0;text-shadow:0 1px 1px #471023,0 4px 18px #ffc56c29}
+.hero .eyebrow{color:#f9d78d}
+.hero p.muted{color:#fff0ed}
+.hero .pill{color:#ffe0a2;border-color:#f7d79d68;background:#5f152b90}
+.brand{color:#80511b}.brand small{color:#785459}
+.mark{background:linear-gradient(145deg,#ffd991,#fff6da);color:#6c321a;border-color:#fff2cc;box-shadow:0 4px 12px #863d3030}
+h2,.benchmark-card h3{color:#815217}
+button[aria-selected=true]{color:#80511b;border-color:#f3d7a6;background:#fff8e9}
+button.secondary{color:#80511b;border-color:#e9cba3;background:#fff8ec}
+@media(max-width:550px){.hero{padding:23px 16px 21px}.hero .pill{margin-top:10px}}
 </style></head><body><div class="ambient-light" aria-hidden="true"><i class="aqua"></i><i class="lilac"></i><i class="mint"></i><i class="reflection"></i></div><main><header><div class="brand"><span class="mark">SG</span><span>Sales Intelligence <small class="muted">/ Decision Studio</small></span></div><nav class="nav" role="tablist" aria-label="Dashboard sections"><button id="overviewTab" role="tab" aria-controls="overview" aria-selected="true">Overview</button><button id="benchmarkTab" role="tab" aria-controls="benchmarks" aria-selected="false">Benchmarks</button></nav></header>
 <div id="overview" class="view" role="tabpanel" aria-labelledby="overviewTab"><div class="hero"><div><div class="eyebrow">Sales recovery / ROI model</div><h1>Find the opportunity.<br>Test the return.</h1><p class="muted">Estimate whether recovering missed enquiries can cover the cost of a sales process or automation. Every example value is an assumption, not a measured outcome.</p></div><span class="pill">Illustrative model · weekly period · INR</span></div>
 <section class="panel glass"><div class="section-head"><div><h2>Scenario inputs</h2><p class="muted">Enter one business's assumptions. Keep all recurring figures on the same weekly basis.</p></div><button class="secondary" id="reset" type="button">Reset example</button></div>
