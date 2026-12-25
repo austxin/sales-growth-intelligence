@@ -21,7 +21,32 @@ body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;
 .axis-label{fill:#516578;font-size:12px;font-family:system-ui,sans-serif}.axis-title{fill:#324b60;font-size:13px;font-weight:650;font-family:system-ui,sans-serif}
 @media(max-width:550px){.chart-shell{padding:8px 4px}.chart-legend{grid-template-columns:1fr}.legend-item{padding:8px}.axis-label{font-size:17px}.axis-title{font-size:17px}}
 @media(prefers-reduced-motion:reduce){body:before,.chart-movement{animation:none}.metric,.input-card{transition:none}}
-</style></head><body><main><header><div class="brand"><span class="mark">SG</span><span>Sales Intelligence <small class="muted">/ Decision Studio</small></span></div><nav class="nav" role="tablist" aria-label="Dashboard sections"><button id="overviewTab" role="tab" aria-controls="overview" aria-selected="true">Overview</button><button id="benchmarkTab" role="tab" aria-controls="benchmarks" aria-selected="false">Benchmarks</button></nav></header>
+
+/* Motion refresh: composited, softly diffused light behind readable glass. */
+body{isolation:isolate;background:#f3f7fa;overflow-x:clip}
+body:before{display:none}
+main{position:relative;z-index:1}
+.ambient-light{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;background:linear-gradient(145deg,#f9fcff,#eaf1f7 55%,#f8fbff);contain:paint}
+.ambient-light i{display:block;position:absolute;pointer-events:none;will-change:transform;transform-origin:center}
+.ambient-light .aqua{width:110vw;height:105vh;left:-47vw;top:-32vh;background:radial-gradient(ellipse at center,#86c9dcaa 0%,#bbdfea77 28%,transparent 68%);animation:aquaFlow 19s ease-in-out infinite alternate}
+.ambient-light .lilac{width:105vw;height:125vh;right:-48vw;top:-24vh;background:radial-gradient(ellipse at center,#b7a1e2a3 0%,#d8c5ee70 31%,transparent 68%);animation:lilacFlow 23s ease-in-out infinite alternate}
+.ambient-light .mint{width:125vw;height:92vh;left:-16vw;bottom:-45vh;background:radial-gradient(ellipse at center,#9dcec0a0 0%,#d0ebe17a 33%,transparent 70%);animation:mintFlow 27s ease-in-out infinite alternate}
+.ambient-light .reflection{width:125vw;height:120vh;top:-10vh;left:-60vw;background:linear-gradient(118deg,transparent 38%,#ffffff65 49%,transparent 62%);animation:lightSweep 20s ease-in-out infinite alternate}
+@keyframes aquaFlow{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(32vw,28vh,0) scale(1.1)}}
+@keyframes lilacFlow{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-30vw,35vh,0) scale(1.04)}}
+@keyframes mintFlow{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(17vw,-31vh,0) scale(.94)}}
+@keyframes lightSweep{0%{transform:translate3d(-18vw,0,0)}100%{transform:translate3d(118vw,0,0)}}
+.glass{background:linear-gradient(145deg,#ffffffe0 0%,#ffffff6e 46%,#ffffffa6 100%);box-shadow:0 18px 55px #3b60721c,0 5px 15px #344e6815,inset 0 1px 0 white,inset 0 -1px 0 #ffffffa8;border:1px solid #fffffff2}
+.hero{animation:heroIn .8s cubic-bezier(.2,.7,.25,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.reveal.play{animation-duration:.72s}
+.input-card.reveal.play:nth-child(3n+2),.metric.reveal.play:nth-child(3n+2){animation-delay:65ms}
+.input-card.reveal.play:nth-child(3n+3),.metric.reveal.play:nth-child(3n+3){animation-delay:130ms}
+.field,button,.benchmark-card,.band,.legend-item{transition:box-shadow .24s ease,background-color .24s ease,border-color .24s ease,transform .24s ease}
+@media(hover:hover){.benchmark-card:hover,.band:hover,.legend-item:hover{transform:translateY(-3px);box-shadow:0 10px 20px #34556b17,inset 0 1px 0 #fff}button:hover{transform:translateY(-1px);background-color:#fff}button:active{transform:translateY(1px) scale(.99)}}
+@media(max-width:550px){.ambient-light .reflection{display:none}.ambient-light .aqua,.ambient-light .lilac,.ambient-light .mint{animation-duration:28s}}
+@media(prefers-reduced-motion:reduce){.ambient-light i,.hero,.reveal.play,.chart-movement{animation:none!important;transform:none!important}.input-card,.metric,.field,button,.benchmark-card,.band,.legend-item{transition:none!important}}
+</style></head><body><div class="ambient-light" aria-hidden="true"><i class="aqua"></i><i class="lilac"></i><i class="mint"></i><i class="reflection"></i></div><main><header><div class="brand"><span class="mark">SG</span><span>Sales Intelligence <small class="muted">/ Decision Studio</small></span></div><nav class="nav" role="tablist" aria-label="Dashboard sections"><button id="overviewTab" role="tab" aria-controls="overview" aria-selected="true">Overview</button><button id="benchmarkTab" role="tab" aria-controls="benchmarks" aria-selected="false">Benchmarks</button></nav></header>
 <div id="overview" class="view" role="tabpanel" aria-labelledby="overviewTab"><div class="hero"><div><div class="eyebrow">Sales recovery / ROI model</div><h1>Find the opportunity.<br>Test the return.</h1><p class="muted">Estimate whether recovering missed enquiries can cover the cost of a sales process or automation. Every example value is an assumption, not a measured outcome.</p></div><span class="pill">Illustrative model · weekly period · INR</span></div>
 <section class="panel glass"><div class="section-head"><div><h2>Scenario inputs</h2><p class="muted">Enter one business's assumptions. Keep all recurring figures on the same weekly basis.</p></div><button class="secondary" id="reset" type="button">Reset example</button></div>
 <div class="inputs">
